@@ -1,13 +1,11 @@
 package com.abhi.it.request;
 
-import java.util.Date;
-
-import com.abhi.it.entity.UserRegistration;
-
+import lombok.Data;
+@Data
 public class TaskRequest {
 	private String taskname;
-	private Date date;
+	private String date;
 	private String time;
-	private UserRegistration userRegist;
+	private Integer userId;
 
 }

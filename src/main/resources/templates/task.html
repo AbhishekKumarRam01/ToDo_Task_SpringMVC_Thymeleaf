@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Create Task - Task Manager</title>
+
+	<!-- CSS TEMPORARILY DISABLED -->
+	<!--
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    -->
+</head>
+
+<body>
+
+	<h2>Create New Task</h2>
+
+	<!-- Welcome Message -->
+	<div>
+		Welcome,
+		<strong th:text="${user.name}">User</strong>!
+	</div>
+
+	<br>
+
+	<!-- Message -->
+	<div th:if="${msg}" th:text="${msg}"></div>
+
+	<!-- Task Form -->
+	<form th:action="@{/saveTask}" method="post">
+
+		<div>
+			<label>Task Name *</label><br>
+			<input type="text" name="taskname" placeholder="Enter task name">
+		</div>
+
+		<br>
+
+		<div>
+			<label>Date</label><br>
+			<input type="date" name="date">
+		</div>
+
+		<br>
+
+		<div>
+			<label>Time</label><br>
+			<input type="time" name="time">
+		</div>
+
+		<br>
+
+		<button type="submit">Save Task</button>
+	</form>
+
+	<br>
+
+	<!-- Navigation -->
+	<a th:href="@{/viewTask}">View My Tasks</a>
+	&nbsp; | &nbsp;
+	<a th:href="@{/logout}">Logout</a>
+
+	<!-- JS TEMPORARILY DISABLED -->
+	<!--
+<script th:src="@{/js/form-validation.js}"></script>
+-->
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>My Tasks</title>
+
+</head>
+
+<body>
+
+	<h2>My Tasks</h2>
+
+	<!-- Check if user is logged in -->
+	<div th:if="${user != null}">
+		<p>Welcome, <strong th:text="${user.name}"></strong>!</p>
+	</div>
+
+	<!-- Tasks Table -->
+	<table>
+		<thead>
+			<tr>
+				<th>Task Name</th>
+				<th>Date</th>
+				<th>Time</th>
+			</tr>
+		</thead>
+		<tbody>
+			<!-- If tasks exist -->
+			<tr th:each="task : ${list}">
+				<td th:text="${task.task_name}"></td>
+				<td th:text="${task.date}"></td>
+				<td th:text="${task.time}"></td>
+			</tr>
+
+			<!-- If no tasks -->
+			<tr th:if="${#lists.isEmpty(list)}">
+				<td colspan="3" class="empty-message">
+					No tasks found. Create your first task!
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<!-- Navigation Links -->
+	<div class="navigation">
+		<a th:href="@{/task}">Create New Task</a>
+		<a th:href="@{/logout}">Logout</a>
+	</div>
+
+</body>
+
+</html>

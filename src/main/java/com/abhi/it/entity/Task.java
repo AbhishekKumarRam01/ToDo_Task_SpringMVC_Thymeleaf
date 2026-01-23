@@ -21,7 +21,7 @@ public class Task {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Integer Task_id;
 	private String Task_name;
-	private  Date date;
+	private  String date;
 	private String time;
 	@ManyToOne
 	@JoinColumn(name="user_id")
